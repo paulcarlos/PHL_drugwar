@@ -17,6 +17,7 @@ twk <- c(noywk,dutwk) # full weeks
 
 # load weekly dataset
 dat <- read.csv("phl_weekly_mort_prov_2010-2020.csv")
+dat$provname[dat$provname=="National Capital Region"] <- "Metro Manila"
 
 # categories
 grp <- c("fira", "infc", "circ", "others") # short names for causes of death

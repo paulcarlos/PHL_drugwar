@@ -16,9 +16,7 @@ twk <- c(noywk,dutwk)
 
 # SUBSET DATA
 load("modeloutputs_allage.rda")
-g1 <- "fira" # shortname options: "fira","infc","circ","others"
-p1 <- "Metro Manila" # SELECT PROVINCE NAMES HERE
-d1 <- dlist[[paste0(g1,"_",p1)]] 
+d1 <- dlist 
 
 # FIX VARIABLES
 d1$pnoy <- NA; d1$pnoy[d1$yrwk %in% noywk] <- d1$fit[d1$yrwk %in% noywk]

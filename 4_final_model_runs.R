@@ -10,6 +10,9 @@ library(MASS)
 dat <- read.csv("phl_weekly_mort_prov_2010-2020.csv") # weekly data
 lwqaic <- read.csv("qaic_lowest_specs_prov.csv") # model specifications, lowest qAIC
 
+# CHANGE METRO MANILA NAME
+dat$provname[dat$provname=="National Capital Region"] <- "Metro Manila"
+
 # create weeks
 dut <- seq(ymd(20160509),ymd(20200126),1) # Duterte election win as president without COVID time/week
 dutwk <- unique(paste0(isoyear(dut),"-",sprintf("%02d",isoweek(dut))))
@@ -156,6 +159,8 @@ for (i in 1:length(grp)) {
 }
 
 # SAVE 
+rrdf[,c("type","prov","dwar","week","rr","lci","uci","attr","attr_low","attr_hi")] 
+dlist <- dlist[["fira_Metro Manila"]]
 save(dlist,rrdf,file="modeloutputs_allage.rda")
 
 
@@ -278,8 +283,9 @@ for (i in 1:length(grp)) {
   }
 }
 
-# SAVE 
-save(dlist,rrdf,file="modeloutputs_under18.rda")
+# SAVE
+rrdf[,c("type","prov","dwar","week","rr","lci","uci","attr","attr_low","attr_hi")] 
+save(rrdf,file="modeloutputs_under18.rda")
 
 
 rm(list=ls());gc()
