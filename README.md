@@ -9,10 +9,11 @@
 7. Sample portion of Figure 4
 
 ## Data 
-1. Weekly aggregated ACLED War on Drugs fatalities
-2. Geocodes of Philippine provinces
+1. Weekly aggregated ACLED War on Drugs fatalities (acled_weekly_2026-07-20.csv)
+2. Geocodes of Philippine provinces (geocode_prov.csv)
 3. Weekly deaths per province (can be requested for peer-review)
-4. qAIC function
-5. Sample portion of mortality records 
-6. Significantly elevated mortality weeks
-7. Sample metadata of mortality records 
+4. qAIC function (qaicbic.R)
+5. Sample portion of mortality records (raw_2016_deaths_jun-aug.csv)
+6. Significantly elevated mortality weeks (signif_weeks_fira-acled.csv)
+7. Sample metadata of mortality records (vsr_2016_death_metadata(dictionary).xlsx)
+8. Model outputs for all ages and under 18 year olds (modeloutputs_allage.rda; modeloutputs_under18.rda)
